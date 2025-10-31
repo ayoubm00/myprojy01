@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة مكتبة الجامعة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">نظام إدارة مكتبة الجامعة</div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+                    <li><a href="#" onclick="showPage('books')">إدارة الكتب</a></li>
+                    <li><a href="#" onclick="showPage('students')">إدارة الطلاب</a></li>
+                    <li><a href="#" onclick="showPage('borrowing')">نظام الاستعارة</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button id="loginBtn" onclick="showPage('login')">تسجيل الدخول</button>
+                <button id="logoutBtn" style="display: none;" onclick="logout()">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- الصفحة الرئيسية -->
+        <section id="home" class="page active-page">
+            <h1 class="page-title">مرحباً بك في نظام إدارة مكتبة الجامعة</h1>
+            
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>إجمالي الكتب</h3>
+                    <p id="totalBooks">0</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>إجمالي الطلاب</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>الكتب المستعارة</h3>
+                    <p id="borrowedBooks">0</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">⏰</div>
+                    <h3>المستحقات المتأخرة</h3>
+                    <p id="overdueBooks">0</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>آخر الكتب المضافة</h3>
+                <div class="table-container">
+                    <table id="recentBooksTable">
+                        <thead>
+                            <tr>
+                                <th>العنوان</th>
+                                <th>المؤلف</th>
+                                <th>التصنيف</th>
+                                <th>تاريخ الإضافة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بالبيانات ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة تسجيل الدخول -->
+        <section id="login" class="page">
+            <div class="login-container">
+                <h2 class="login-title">تسجيل دخول الموظفين</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">اسم المستخدم</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">تسجيل الدخول</button>
+                </form>
+                <p id="loginMessage" style="margin-top: 1rem; text-align: center; color: var(--accent-color);"></p>
+            </div>
+        </section>
+
+        <!-- صفحة إدارة الكتب -->
+        <section id="books" class="page">
+          
+            
+            <div class="card">
+                <h3>إضافة كتاب جديد</h3>
+                <form id="addBookForm">
+                    <div class="form-group">
+                        <label for="bookTitle">عنوان الكتاب</label>
+                        <input type="text" id="bookTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">المؤلف</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookCategory">التصنيف</label>
+                        <select id="bookCategory" required>
+                            <option value="">اختر التصنيف</option>
+                            <option value="علمية">علمية</option>
+                            <option value="أدبية">أدبية</option>
+                            <option value="تاريخية">تاريخية</option>
+                            <option value="فلسفية">فلسفية</option>
+                            <option value="دينية">دينية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookIsbn">الرقم الدولي (ISBN)</label>
+                        <input type="text" id="bookIsbn">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookQuantity">الكمية</label>
+                        <input type="number" id="bookQuantity" min="1" value="1" required>
+                    </div>
+                    <button type="submit" class="btn">إضافة الكتاب</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>قائمة الكتب</h3>
+                <div class="table-container">
+                    <table id="booksTable">
+                        <thead>
+                            <tr>
+                                <th>العنوان</th>
+                                <th>المؤلف</th>
+                                <th>التصنيف</th>
+                                <th>الكمية</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بالبيانات ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة إدارة الطلاب -->
+        <section id="students" class="page">
+          
+            
+            <div class="card">
+                <h3>إضافة طالب جديد</h3>
+                <form id="addStudentForm">
+                    <div class="form-group">
+                        <label for="studentName">اسم الطالب</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">الرقم الجامعي</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentMajor">التخصص</label>
+                        <input type="text" id="studentMajor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhone">رقم الهاتف</label>
+                        <input type="tel" id="studentPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">البريد الإلكتروني</label>
+                        <input type="email" id="studentEmail">
+                    </div>
+                    <button type="submit" class="btn">إضافة الطالب</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>قائمة الطلاب</h3>
+                <div class="table-container">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الرقم الجامعي</th>
+                                <th>التخصص</th>
+                                <th>رقم الهاتف</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بالبيانات ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة نظام الاستعارة -->
+        <section id="borrowing" class="page">
+          
+            
+            <div class="card">
+                <h3>استعارة كتاب</h3>
+                <form id="borrowBookForm">
+                    <div class="form-group">
+                        <label for="borrowStudent">الطالب</label>
+                        <select id="borrowStudent" required>
+                            <option value="">اختر الطالب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrowBook">الكتاب</label>
+                        <select id="borrowBook" required>
+                            <option value="">اختر الكتاب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrowDate">تاريخ الاستعارة</label>
+                        <input type="date" id="borrowDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnDate">تاريخ الإرجاع المتوقع</label>
+                        <input type="date" id="returnDate" required>
+                    </div>
+                    <button type="submit" class="btn">تسجيل الاستعارة</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h3>الكتب المستعارة حالياً</h3>
+                <div class="table-container">
+                    <table id="borrowedBooksTable">
+                        <thead>
+                            <tr>
+                                <th>الطالب</th>
+                                <th>الكتاب</th>
+                                <th>تاريخ الاستعارة</th>
+                                <th>تاريخ الإرجاع المتوقع</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بالبيانات ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025  جميع الحقوق محفوظة </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
